@@ -542,6 +542,7 @@ UpdateCmdLineParams (UpdateCmdLineParamList *Param,
   }
 
   if (IsBuildUseRecoveryAsBoot () &&
+      IsDynamicPartitionSupport () &&
       !Param->Recovery) {
     Src = AndroidBootForceNormalBoot;
     AsciiStrCatS (Dst, MaxCmdLineLen, Src);
@@ -734,6 +735,7 @@ UpdateCmdLine (CONST CHAR8 *CmdLine,
   }
 
   if (IsBuildUseRecoveryAsBoot () &&
+      IsDynamicPartitionSupport () &&
       !Recovery) {
     CmdLineLen += AsciiStrLen (AndroidBootForceNormalBoot);
   }
