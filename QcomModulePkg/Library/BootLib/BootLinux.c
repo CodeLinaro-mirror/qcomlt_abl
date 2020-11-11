@@ -500,14 +500,14 @@ DTBImgCheckAndAppendDT (BootInfo *Info, BootParamlist *BootParamlistPtr)
         DEBUG ((EFI_D_ERROR, "Error: Device Tree blob not found\n"));
 
         /* Get the Soc specific dtb in case of boot image header v2
-	 * with dtb.img at an offset and missing DTBO partition */
+	 * or greater and missing DTBO partition */
         SocDtb = GetSocDtb (ImageBuffer,
-             DtbSize,
+             ImageSize,
              BootParamlistPtr->DtbOffset,
              (VOID *)BootParamlistPtr->DeviceTreeLoadAddr);
         if (!SocDtb) {
           DEBUG ((EFI_D_ERROR,
-                      "Error: Appended Soc Device Tree blob not found\n"));
+                      "Error: Soc Device Tree blob not found\n"));
           return EFI_NOT_FOUND;
         }
 
