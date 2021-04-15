@@ -68,6 +68,7 @@
 	LECmdLine.c
 	HypervisorMvCalls.c
 	Ext2.c
+        Bootconfig.c
 
 [Packages]
 	ArmPkg/ArmPkg.dec
