@@ -1633,15 +1633,15 @@ CheckImageHeader (VOID *ImageHdrBuffer,
       return EFI_BAD_BUFFER_SIZE;
     }
   }
-  DEBUG ((EFI_D_VERBOSE, "Boot Image Header Info...\n"));
-  DEBUG ((EFI_D_VERBOSE, "Image Header version     : 0x%x\n", HeaderVersion));
-  DEBUG ((EFI_D_VERBOSE, "Kernel Size 1            : 0x%x\n", KernelSize));
-  DEBUG ((EFI_D_VERBOSE, "Kernel Size 2            : 0x%x\n", SecondSize));
-  DEBUG ((EFI_D_VERBOSE, "Ramdisk Size             : 0x%x\n", RamdiskSize));
-  DEBUG ((EFI_D_VERBOSE, "DTB Size                 : 0x%x\n", DtSize));
+  DEBUG ((EFI_D_INFO, "Boot Image Header Info...\n"));
+  DEBUG ((EFI_D_INFO, "Image Header version     : 0x%x\n", HeaderVersion));
+  DEBUG ((EFI_D_INFO, "Kernel Size 1            : 0x%x\n", KernelSize));
+  DEBUG ((EFI_D_INFO, "Kernel Size 2            : 0x%x\n", SecondSize));
+  DEBUG ((EFI_D_INFO, "Ramdisk Size             : 0x%x\n", RamdiskSize));
+  DEBUG ((EFI_D_INFO, "DTB Size                 : 0x%x\n", DtSize));
 
   if (HeaderVersion >= BOOT_HEADER_VERSION_THREE) {
-    DEBUG ((EFI_D_VERBOSE, "Vendor Ramdisk Size      : 0x%x\n",
+    DEBUG ((EFI_D_INFO, "Vendor Ramdisk Size      : 0x%x\n",
             VendorRamdiskSize));
   }
 
