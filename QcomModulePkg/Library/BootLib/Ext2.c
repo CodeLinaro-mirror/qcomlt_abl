@@ -26,6 +26,8 @@
  * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#if BOOT_WITH_FS
+
 #include "Ext2.h"
 #include <Library/BootLinux.h>
 
@@ -563,3 +565,5 @@ out:
           (Status == EFI_SUCCESS) ? L"Success" : L"Failed"));
   return Status;
 }
+
+#endif /* BOOT_WITH_FS */
