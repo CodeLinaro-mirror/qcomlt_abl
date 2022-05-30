@@ -57,7 +57,7 @@ CHAR8 Magic[] = "#BOOTCONFIG\n";
  */
 static BOOLEAN IsTrailerPresent (UINT64 BootconfigEndAddr)
 {
-    return !AsciiStrnCmp ((CHAR8*)(BootconfigEndAddr - V4_BOOTCONFIG_MAGIC_SIZE)
+    return !memcmp ((CHAR8*)(BootconfigEndAddr - V4_BOOTCONFIG_MAGIC_SIZE)
       , Magic, V4_BOOTCONFIG_MAGIC_SIZE);
 }
 /*
