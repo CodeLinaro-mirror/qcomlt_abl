@@ -34,8 +34,6 @@ build:
       TARGET_ARCHITECTURE=AARCH64
       BOARD_BOOTLOADER_PRODUCT_NAME="SuperEDK2k"
 
-    - eval $(ssh-agent -s)
-    - bash -x <(curl -fsSL $CONFIGS_RAW_URL/scripts/ssh-setup.sh)
     - git clone --depth 1 ${QCOM_SECTOOLS_GIT}
 
     - for SOC in ${ABL_SOC} ; do
