@@ -1,0 +1,49 @@
+variables:
+  ABL_CLANG_GIT: 'https://git.codelinaro.org/clo/la/platform/prebuilts/clang/host/linux-x86'
+  ABL_CLANG_REL: 'LA.UM.7.9.1.r1-02200-QCS610.0'
+  CONFIGS_RAW_URL: 'https://git.codelinaro.org/linaro/qcomlt/ci/configs/-/raw/master'
+  QCOM_SECTOOLS_GIT: 'git@git.codelinaro.org:linaro/qcomlt/private/sectools.git'
+  ABL_SOC: sm8250
+
+build:
+  # to get python2
+  image: debian:bullseye
+  tags: [amd64-runner]
+  artifacts:
+    paths:
+      - out
+  script:
+    - apt update
+    - apt -y install git make python2 python-is-python2 gcc-aarch64-linux-gnu gcc g++ libtinfo5 curl
+    - git clone ${ABL_CLANG_GIT} --depth 1 -b ${ABL_CLANG_REL} clang
+    - mkdir -p build/edk2
+    - make all
+      BOOTLOADER_OUT=build/edk2
+      BUILD_SYSTEM_ROOT_IMAGE=0
+      VERIFIED_BOOT=0
+      VERIFIED_BOOT_2=0
+      VERIFIED_BOOT_LE=0
+      USER_BUILD_VARIANT=0
+      DISABLE_PARALLEL_DOWNLOAD_FLASH=1
+      ABL_USE_SDLLVM=false
+      ABL_SAFESTACK=false
+      AB_RETRYCOUNT_DISABLE=1
+      CLANG_BIN=`pwd`/clang/clang-4691093/bin/
+      CLANG_PREFIX="aarch64-linux-gnu-"
+      CLANG_GCC_TOOLCHAIN="aarch64-linux-gnu-gcc"
+      TARGET_ARCHITECTURE=AARCH64
+      BOARD_BOOTLOADER_PRODUCT_NAME="SuperEDK2k"
+
+    - eval $(ssh-agent -s)
+    - bash -x <(curl -fsSL $CONFIGS_RAW_URL/scripts/ssh-setup.sh)
+    - git clone --depth 1 ${QCOM_SECTOOLS_GIT}
+
+    - for SOC in ${ABL_SOC} ; do
+        python2 ${CI_PROJECT_DIR}/sectools/sectools.py secimage
+          -c ${CI_PROJECT_DIR}/sectools/config/${SOC}/${SOC}_secimage.xml
+          -g abl -i abl.elf -o build/sectools -sa ;
+        mkdir -p out/${SOC} ;
+        cp build/sectools/${SOC}/abl/abl.elf out/${SOC}/ ;
+      done
+
+    - echo ${CI_COMMIT_SHA} > out/commit
