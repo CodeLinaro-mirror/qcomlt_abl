@@ -2,7 +2,7 @@ variables:
   ABL_CLANG_GIT: 'https://git.codelinaro.org/clo/la/platform/prebuilts/clang/host/linux-x86'
   ABL_CLANG_REL: 'LA.UM.7.9.1.r1-02200-QCS610.0'
   CONFIGS_RAW_URL: 'https://git.codelinaro.org/linaro/qcomlt/ci/configs/-/raw/master'
-  QCOM_SECTOOLS_GIT: 'git@git.codelinaro.org:linaro/qcomlt/private/sectools.git'
+  QCOM_SECTOOLS_GIT: 'https://gitlab-ci-token:${CI_JOB_TOKEN}@git.codelinaro.org/linaro/qcomlt/private/sectools.git'
   ABL_SOC: sdm845 sm8250
 
 build:
