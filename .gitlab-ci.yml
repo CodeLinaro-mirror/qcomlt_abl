@@ -1,0 +1,64 @@
+variables:
+  ABL_CLANG_GIT: 'https://git.codelinaro.org/clo/la/platform/prebuilts/clang/host/linux-x86'
+  ABL_CLANG_REL: 'LA.UM.7.9.1.r1-02200-QCS610.0'
+  QCOM_SIGTOOLS_GIT: 'https://gitlab-ci-token:${CI_JOB_TOKEN}@git.codelinaro.org/linaro/qcomlt/private/sigtools/sig-tools.git'
+    # rb2 uses the same SOC_VERS for ABL
+  ABL_SOC: rb1
+  RESCUE_PROJECT: "linaro/qcomlt/rescue"
+
+build:
+  # to get python2
+  image: debian:bullseye
+  tags: [amd64-runner]
+  artifacts:
+    paths:
+      - out
+  script:
+    - apt update
+    - apt -y install git make python2 python-is-python2 gcc-aarch64-linux-gnu gcc g++ libtinfo5 curl
+    - git clone ${ABL_CLANG_GIT} --depth 1 -b ${ABL_CLANG_REL} clang
+    - curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y
+    - source ~/.cargo/env
+    - mkdir -p build/edk2
+    - make all
+      BOOTLOADER_OUT=build/edk2
+      DYNAMIC_PARTITION_SUPPORT=1
+      BUILD_SYSTEM_ROOT_IMAGE=0
+      VERIFIED_BOOT=0
+      VERIFIED_BOOT_2=0
+      VERIFIED_BOOT_LE=0
+      USER_BUILD_VARIANT=0
+      DISABLE_PARALLEL_DOWNLOAD_FLASH=1
+      ABL_USE_SDLLVM=false
+      ABL_SAFESTACK=false
+      AB_RETRYCOUNT_DISABLE=1
+      CLANG_BIN=`pwd`/clang/clang-4691093/bin/
+      CLANG_PREFIX="aarch64-linux-gnu-"
+      CLANG_GCC_TOOLCHAIN="aarch64-linux-gnu-gcc"
+      TARGET_ARCHITECTURE=AARCH64
+      BOARD_BOOTLOADER_PRODUCT_NAME="SuperEDK2k"
+
+    - git clone --depth 1 ${QCOM_SIGTOOLS_GIT}
+
+    - cd sig-tools
+    - cargo build --release
+
+    - for SOC in ${ABL_SOC} ; do
+        mkdir -p ../out/${SOC} ;
+        cargo run --release --bin mbn-sign --
+          ../abl.elf ../out/${SOC}/abl.elf abl
+          config/data.toml config/${SOC}.toml;
+      done
+
+    - cd ..
+
+    - echo ${CI_COMMIT_SHA} > out/commit
+
+trigger_rescue:
+  stage: .post
+  rules:
+    - if: $CI_COMMIT_BRANCH
+  variables:
+    TRIGGER_BOARD: "rb1|rb2"
+  trigger:
+    project: ${RESCUE_PROJECT}
