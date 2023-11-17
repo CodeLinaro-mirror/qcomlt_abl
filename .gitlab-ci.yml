@@ -4,6 +4,7 @@ variables:
   CONFIGS_RAW_URL: 'https://git.codelinaro.org/linaro/qcomlt/ci/configs/-/raw/master'
   QCOM_SECTOOLS_GIT: 'https://gitlab-ci-token:${CI_JOB_TOKEN}@git.codelinaro.org/linaro/qcomlt/private/sectools.git'
   ABL_SOC: sdm845
+  RESCUE_PROJECT: "linaro/qcomlt/rescue"
 
 build:
   # to get python2
@@ -45,3 +46,11 @@ build:
       done
 
     - echo ${CI_COMMIT_SHA} > out/commit
+
+trigger_rescue:
+  stage: .post
+  variables:
+    TRIGGER_BOARD: "dragonboard845c"
+  trigger:
+    project: ${RESCUE_PROJECT}
+    strategy: depend
