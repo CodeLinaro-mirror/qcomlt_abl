@@ -49,6 +49,8 @@ build:
 
 trigger_rescue:
   stage: .post
+  rules:
+    - if: $CI_COMMIT_BRANCH
   variables:
     TRIGGER_BOARD: "rb5"
   trigger:
