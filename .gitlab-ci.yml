@@ -55,4 +55,3 @@ trigger_rescue:
     TRIGGER_BOARD: "rb5"
   trigger:
     project: ${RESCUE_PROJECT}
-    strategy: depend
