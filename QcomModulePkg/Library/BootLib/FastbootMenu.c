@@ -316,12 +316,25 @@ FastbootMenuShowScreen (OPTION_MENU_INFO *OptionMenuInfo)
   return Status;
 }
 
+/*
+msm_writel: val = 0x00000002, addr = 0x00561004
+msm_writel: addr = 0x00561000, clear = 0x00000200, set = 0x00000200
+*/
+
 /* Draw the fastboot menu and start to detect the key's status */
 VOID DisplayFastbootMenu (VOID)
 {
   EFI_STATUS Status;
   OPTION_MENU_INFO *OptionMenuInfo;
   OptionMenuInfo = &gMenuInfo;
+  UINT32 val;
+
+  DEBUG ((EFI_D_INFO, "Setting GPIO!\n"));
+
+  MmioWrite32(0x00561004, 0x202);
+  val = MmioRead32(0x00561004);
+
+  DEBUG ((EFI_D_INFO, "Set %d!\n", val));
 
   if (FixedPcdGetBool (EnableDisplayMenu)) {
     DrawMenuInit ();
