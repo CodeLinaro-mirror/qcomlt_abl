@@ -54,7 +54,7 @@ STATIC CONST CHAR8 *BootDeviceCmdLine = " androidboot.bootdevice=";
 
 STATIC CONST CHAR8 *UsbSerialCmdLine = " androidboot.serialno=";
 STATIC CONST CHAR8 *AndroidBootMode = " androidboot.mode=";
-STATIC CONST CHAR8 *LogLevel = " quite";
+STATIC CONST CHAR8 *LogLevel = " ";
 STATIC CONST CHAR8 *BatteryChgPause = " androidboot.mode=charger";
 STATIC CONST CHAR8 *MdtpActiveFlag = " mdtp";
 STATIC CONST CHAR8 *AlarmBootCmdLine = " androidboot.alarmboot=true";
